@@ -357,6 +357,103 @@
       return `${window.location.origin}${window.location.pathname}${newHash}`;
     }
 
+    
+    // === Idea Sets (Save + Share) ===
+    const IDEA_SETS_KEY = "sdg11_idea_sets_v1";
+
+    function loadIdeaSets() {
+      try { return JSON.parse(localStorage.getItem(IDEA_SETS_KEY)) || []; }
+      catch (e) { return []; }
+    }
+
+    function saveIdeaSets(list) {
+      localStorage.setItem(IDEA_SETS_KEY, JSON.stringify(list));
+    }
+
+    function snapshotCurrent() {
+      return {
+        problems: { ...problemsData },
+        config: { main_title: config.main_title }
+      };
+    }
+
+    function createIdeaSet(name) {
+      const sets = loadIdeaSets();
+      const item = {
+        id: (crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()),
+        name: (name || "Untitled").trim().slice(0, 60) || "Untitled",
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+        ...snapshotCurrent()
+      };
+      sets.unshift(item);
+      saveIdeaSets(sets);
+      showToast("Saved ✅");
+      return item.id;
+    }
+
+    function loadIdeaSet(id) {
+      const sets = loadIdeaSets();
+      const item = sets.find(s => s.id === id);
+      if (!item) return false;
+
+      problemsData = item.problems || {};
+      Object.keys(targetNames).forEach(target => {
+        const textarea = document.querySelector(`#problems-${target} textarea`);
+        if (textarea) textarea.value = problemsData[target] || '';
+      });
+
+      if (item.config && item.config.main_title) {
+        config.main_title = item.config.main_title;
+        applyConfig();
+      }
+
+      updateSharePreview();
+      encodeDataToURL(); // keep URL synced so "Share" works immediately
+      showToast(`Loaded: ${item.name}`);
+      return true;
+    }
+
+    function deleteIdeaSet(id) {
+      const sets = loadIdeaSets().filter(s => s.id !== id);
+      saveIdeaSets(sets);
+      showToast("Deleted 🗑️");
+    }
+
+    // UI helpers (simple prompts to keep it lightweight)
+    function promptSaveSet() {
+      const name = prompt("Name this idea set (e.g., Group A / Week 3):");
+      if (name === null) return;
+      createIdeaSet(name);
+    }
+
+    function promptLoadSet() {
+      const sets = loadIdeaSets();
+      if (!sets.length) { showToast("No saved sets yet"); return; }
+
+      const list = sets.map((s, i) => `${i + 1}) ${s.name}`).join("\n");
+      const pick = prompt("Type a number to load:\n\n" + list);
+      if (!pick) return;
+
+      const idx = Number(pick) - 1;
+      if (Number.isNaN(idx) || idx < 0 || idx >= sets.length) { showToast("Invalid choice"); return; }
+      loadIdeaSet(sets[idx].id);
+    }
+
+    function promptDeleteSet() {
+      const sets = loadIdeaSets();
+      if (!sets.length) { showToast("No saved sets yet"); return; }
+
+      const list = sets.map((s, i) => `${i + 1}) ${s.name}`).join("\n");
+      const pick = prompt("Type a number to DELETE:\n\n" + list);
+      if (!pick) return;
+
+      const idx = Number(pick) - 1;
+      if (Number.isNaN(idx) || idx < 0 || idx >= sets.length) { showToast("Invalid choice"); return; }
+      deleteIdeaSet(sets[idx].id);
+    }
+
+
     function getShareURL() {
       return encodeDataToURL();
     }
