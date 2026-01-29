@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SDG 11 Interactive Activity</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+    .placard {
+      transform: rotate(-2deg);
+      transition: all 0.3s ease;
+    }
+    .placard:nth-child(even) {
+      transform: rotate(2deg);
+    }
+    .placard:hover {
+      transform: rotate(0deg) scale(1.05);
+    }
+    .target-card {
+      transition: all 0.3s ease;
+    }
+    .target-card:hover {
+      transform: translateY(-4px);
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-slide {
+      animation: slideIn 0.4s ease-out;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .animate-pulse-slow {
+      animation: pulse 2s infinite;
+    }
+    .share-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    @media print {
+      .no-print { display: none; }
+      .print-only { display: block; }
+      body { background: white; }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full w-full bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 overflow-auto">
+   <!-- Header Section -->
+   <header class="bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-500 text-white py-6 px-4 shadow-lg">
+    <div class="max-w-6xl mx-auto text-center">
+     <div class="flex items-center justify-center gap-3 mb-2">
+      <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md"><span class="text-2xl">🏙️</span>
+      </div>
+      <h1 id="main-title" class="text-2xl md:text-3xl font-bold">SDG 11: Sustainable Cities and Communities</h1>
+     </div>
+     <p id="instruction-text" class="text-amber-100 text-sm md:text-base mt-2">Click on a target placard to add community problems your students identify</p>
+    </div>
+   </header>
+   
+   <!-- Introduction Section -->
+   <div class="max-w-6xl mx-auto px-4 py-4">
+    <div class="bg-gradient-to-r from-orange-100 to-amber-100 rounded-xl shadow-md p-5 border-2 border-orange-300">
+     <h2 class="font-bold text-orange-800 text-lg mb-3 flex items-center gap-2"><span class="text-2xl">ℹ️</span> What is SDG 11?</h2>
+     <p class="text-gray-700 text-sm mb-3 leading-relaxed"><strong>SDG 11: Sustainable Cities and Communities</strong> aims to make cities inclusive, safe, resilient, and sustainable. With over 55% of the world's population living in urban areas (projected to reach 68% by 2050), this goal addresses critical challenges like affordable housing, public transport, air quality, waste management, and access to green spaces.</p>
+     <div class="bg-white/60 rounded-lg p-4 mb-2">
+      <h3 class="font-semibold text-orange-700 text-sm mb-2">🌍 Global Examples:</h3>
+      <ul class="text-gray-700 text-xs space-y-2">
+       <li class="flex gap-2"><span class="text-orange-500 font-bold">•</span> <span><strong>Singapore:</strong> Transformed into a "City in a Garden" with 47% green cover and vertical gardens on buildings, improving air quality and urban heat management (<em>Singapore Green Plan 2030</em>)</span></li>
+       <li class="flex gap-2"><span class="text-orange-500 font-bold">•</span> <span><strong>Copenhagen, Denmark:</strong> Aims for carbon neutrality by 2025 through cycling infrastructure (62% of residents bike to work), renewable energy, and green building standards (<em>C40 Cities, 2023</em>)</span></li>
+      </ul>
+     </div>
+     <p class="text-gray-600 text-xs italic">SDG 11 is interconnected with climate action (SDG 13), clean energy (SDG 7), reduced inequalities (SDG 10), and responsible consumption (SDG 12).</p>
+    </div>
+   </div>
+   
+   <!-- Instructions Panel -->
+   <div class="max-w-6xl mx-auto px-4 py-4">
+    <div class="bg-white rounded-xl shadow-md p-4 border-l-4 border-orange-500">
+     <div class="flex items-start justify-between gap-4">
+      <div class="flex-1">
+       <h2 class="font-bold text-orange-700 text-lg mb-2">📋 What You Need to Do (20 minutes)</h2>
+       <ol class="text-gray-700 text-sm space-y-2">
+        <li class="flex gap-2"><span class="font-bold text-orange-500">1.</span> Find a partner and work together</li>
+        <li class="flex gap-2"><span class="font-bold text-orange-500">2.</span> Look at the 5 colorful cards below - each one shows a different city challenge</li>
+        <li class="flex gap-2"><span class="font-bold text-orange-500">3.</span> Think about YOUR community: What problems do you see? Write them in the boxes!</li>
+        <li class="flex gap-2"><span class="font-bold text-orange-500">4.</span> Example: In "Housing" you could write "Not enough dorms for students in Tashkent"</li>
+        <li class="flex gap-2"><span class="font-bold text-orange-500">5.</span> When done, click "Share Results" to show everyone your ideas! 📱</li>
+       </ol>
+      </div>
+      <div class="text-center flex flex-col gap-2">
+       <button onclick="openShareModal()" class="bg-gradient-to-r from-orange-500 to-amber-500 text-white px-6 py-3 rounded-xl shadow-lg hover:from-orange-600 hover:to-amber-600 transition font-medium text-sm flex items-center gap-2 animate-pulse-slow">
+        <span class="text-xl">🔗</span> <span>Share Results</span>
+       </button>
+       <button onclick="exportAsText()" class="bg-white border-2 border-orange-500 text-orange-600 px-4 py-2 rounded-xl hover:bg-orange-50 transition font-medium text-xs flex items-center gap-2">
+        <span>📄</span> <span>Export Text</span>
+       </button>
+       <p class="text-xs text-gray-500 mt-1">Share with QR, link,<br>or social media</p>
+      </div>
+     </div>
+    </div>
+   </div>
+   
+   <!-- SDG Targets Grid -->
+   <div class="max-w-6xl mx-auto px-4 pb-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="targets-container">
+     <!-- Target 11.1 Housing -->
+     <div class="target-card bg-gradient-to-br from-rose-400 to-pink-500 rounded-2xl shadow-xl overflow-hidden" data-target="11.1">
+      <div class="p-4 text-white">
+       <div class="flex items-center gap-2 mb-2"><span class="text-3xl">🏠</span> <span class="bg-white/20 px-3 py-1 rounded-full text-sm font-bold">11.1</span>
+       </div>
+       <h3 class="font-bold text-lg">Housing</h3>
+       <p class="text-rose-100 text-xs mt-1">Ensure access to safe, affordable housing and basic services, and upgrade slums.</p>
+      </div>
+      <div class="bg-white/90 p-3" id="problems-11.1">
+       <textarea placeholder="Write problems you see in your community about housing here..." class="w-full border-2 border-rose-300 rounded-lg p-3 text-gray-700 text-sm focus:border-rose-500 focus:outline-none resize-none min-h-28" oninput="saveProblem('11.1', this.value)"></textarea>
+      </div>
+     </div>
+     
+     <!-- Target 11.2 Transport -->
+     <div class="target-card bg-gradient-to-br from-blue-400 to-indigo-500 rounded-2xl shadow-xl overflow-hidden" data-target="11.2">
+      <div class="p-4 text-white">
+       <div class="flex items-center gap-2 mb-2"><span class="text-3xl">🚌</span> <span class="bg-white/20 px-3 py-1 rounded-full text-sm font-bold">11.2</span>
+       </div>
+       <h3 class="font-bold text-lg">Transport</h3>
+       <p class="text-blue-100 text-xs mt-1">Provide safe, affordable, accessible, and sustainable transport systems for all.</p>
+      </div>
+      <div class="bg-white/90 p-3" id="problems-11.2">
+       <textarea placeholder="Write problems you see in your community about transport here..." class="w-full border-2 border-blue-300 rounded-lg p-3 text-gray-700 text-sm focus:border-blue-500 focus:outline-none resize-none min-h-28" oninput="saveProblem('11.2', this.value)"></textarea>
+      </div>
+     </div>
+     
+     <!-- Target 11.4 Cultural/Natural Heritage -->
+     <div class="target-card bg-gradient-to-br from-emerald-400 to-teal-500 rounded-2xl shadow-xl overflow-hidden" data-target="11.4">
+      <div class="p-4 text-white">
+       <div class="flex items-center gap-2 mb-2"><span class="text-3xl">🏛️</span> <span class="bg-white/20 px-3 py-1 rounded-full text-sm font-bold">11.4</span>
+       </div>
+       <h3 class="font-bold text-lg">Cultural/Natural Heritage</h3>
+       <p class="text-emerald-100 text-xs mt-1">Strengthen efforts to protect the world's cultural and natural heritage.</p>
+      </div>
+      <div class="bg-white/90 p-3" id="problems-11.4">
+       <textarea placeholder="Write problems you see in your community about heritage here..." class="w-full border-2 border-emerald-300 rounded-lg p-3 text-gray-700 text-sm focus:border-emerald-500 focus:outline-none resize-none min-h-28" oninput="saveProblem('11.4', this.value)"></textarea>
+      </div>
+     </div>
+     
+     <!-- Target 11.6 Environmental Impact -->
+     <div class="target-card bg-gradient-to-br from-purple-400 to-violet-500 rounded-2xl shadow-xl overflow-hidden" data-target="11.6">
+      <div class="p-4 text-white">
+       <div class="flex items-center gap-2 mb-2"><span class="text-3xl">🌍</span> <span class="bg-white/20 px-3 py-1 rounded-full text-sm font-bold">11.6</span>
+       </div>
+       <h3 class="font-bold text-lg">Environmental Impact</h3>
+       <p class="text-purple-100 text-xs mt-1">Reduce per capita environmental impact, including air quality and waste management.</p>
+      </div>
+      <div class="bg-white/90 p-3" id="problems-11.6">
+       <textarea placeholder="Write problems you see in your community about environment here..." class="w-full border-2 border-purple-300 rounded-lg p-3 text-gray-700 text-sm focus:border-purple-500 focus:outline-none resize-none min-h-28" oninput="saveProblem('11.6', this.value)"></textarea>
+      </div>
+     </div>
+     
+     <!-- Target 11.7 Green Spaces -->
+     <div class="target-card bg-gradient-to-br from-green-400 to-lime-500 rounded-2xl shadow-xl overflow-hidden" data-target="11.7">
+      <div class="p-4 text-white">
+       <div class="flex items-center gap-2 mb-2"><span class="text-3xl">🌳</span> <span class="bg-white/20 px-3 py-1 rounded-full text-sm font-bold">11.7</span>
+       </div>
+       <h3 class="font-bold text-lg">Green Spaces</h3>
+       <p class="text-green-100 text-xs mt-1">Provide universal access to safe, inclusive, and accessible green and public spaces.</p>
+      </div>
+      <div class="bg-white/90 p-3" id="problems-11.7">
+       <textarea placeholder="Write problems you see in your community about green spaces here..." class="w-full border-2 border-green-300 rounded-lg p-3 text-gray-700 text-sm focus:border-green-500 focus:outline-none resize-none min-h-28" oninput="saveProblem('11.7', this.value)"></textarea>
+      </div>
+     </div>
+    </div>
+   </div>
+   
+   <!-- Smart Share Modal -->
+   <div id="share-modal" class="fixed inset-0 bg-black/60 flex items-center justify-center p-4 hidden z-50 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full animate-slide max-h-[90vh] overflow-auto">
+     <div class="p-6">
+      <div class="flex items-center justify-between mb-4">
+       <div>
+        <h3 class="font-bold text-xl text-gray-800">Share Your SDG 11 Analysis</h3>
+        <p class="text-sm text-gray-600">Share your community problem identification with others</p>
+       </div>
+       <button onclick="closeShareModal()" class="text-gray-400 hover:text-gray-600 text-2xl w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition">×</button>
+      </div>
+      
+      <!-- Share Preview Card -->
+      <div class="bg-gradient-to-br from-orange-50 to-amber-50 rounded-xl p-4 mb-4 border-2 border-orange-200">
+       <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center text-white text-xl">🏙️</div>
+        <div>
+         <h4 class="font-bold text-gray-800">SDG 11 Activity Results</h4>
+         <p class="text-xs text-gray-600" id="share-date">Generated on <span id="current-date"></span></p>
+        </div>
+       </div>
+       <div class="bg-white rounded-lg p-3 text-sm text-gray-700 max-h-32 overflow-y-auto" id="share-preview">
+        <!-- Preview content will be inserted here -->
+       </div>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+       <!-- QR Code Section -->
+       <div class="bg-gray-50 rounded-xl p-4 border-2 border-gray-200 flex flex-col items-center">
+        <h4 class="font-semibold text-gray-700 text-sm mb-2">Scan to View</h4>
+        <div class="bg-white p-2 rounded-lg shadow-inner mb-2" id="qr-container" style="min-height: 200px; width: 200px;">
+         <!-- QR Code will be generated here -->
+        </div>
+        <p class="text-xs text-gray-500 text-center">Scan this code to see these results</p>
+       </div>
+       
+       <!-- Share Options -->
+       <div class="flex flex-col gap-3">
+        <div class="bg-blue-50 rounded-xl p-4 border-2 border-blue-200">
+         <label class="block text-sm font-medium text-gray-700 mb-2">Shareable Link:</label>
+         <div class="flex gap-2">
+          <input type="text" id="share-link" readonly class="flex-1 border-2 border-gray-200 rounded-lg px-3 py-2 text-xs bg-gray-50 text-gray-600 font-mono" value="">
+          <button onclick="copyLink()" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition font-medium text-sm whitespace-nowrap">
+           Copy
+          </button>
+         </div>
+         <p id="copy-feedback" class="text-xs text-green-600 opacity-0 transition-opacity mt-1">✓ Copied to clipboard!</p>
+        </div>
+        
+        <!-- Native Share Button (Mobile) -->
+        <button onclick="nativeShare()" id="native-share-btn" class="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-4 py-3 rounded-xl hover:from-green-600 hover:to-emerald-600 transition font-medium flex items-center justify-center gap-2 shadow-md">
+         <span class="text-xl">📱</span>
+         <span>Share via Device</span>
+        </button>
+        
+        <!-- Export Options -->
+        <div class="grid grid-cols-2 gap-2">
+         <button onclick="exportAsText()" class="bg-white border-2 border-gray-300 text-gray-700 px-3 py-2 rounded-lg hover:bg-gray-50 transition font-medium text-sm flex items-center justify-center gap-1">
+          <span>📄</span> Text
+         </button>
+         <button onclick="printResults()" class="bg-white border-2 border-gray-300 text-gray-700 px-3 py-2 rounded-lg hover:bg-gray-50 transition font-medium text-sm flex items-center justify-center gap-1">
+          <span>🖨️</span> Print
+         </button>
+        </div>
+       </div>
+      </div>
+      
+      <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 mb-4">
+       <p class="text-xs text-amber-800 flex items-start gap-2">
+        <span class="text-lg">💡</span>
+        <span><strong>Tip:</strong> The link contains all your data! Anyone who opens it will see exactly what you wrote. No account needed.</span>
+       </p>
+      </div>
+      
+      <button onclick="closeShareModal()" class="w-full py-3 bg-gradient-to-r from-orange-500 to-amber-500 text-white rounded-xl hover:from-orange-600 hover:to-amber-600 font-medium transition">
+       Done
+      </button>
+     </div>
+    </div>
+   </div>
+   
+   <!-- Toast Notification -->
+   <div id="toast" class="fixed bottom-4 right-4 bg-gray-800 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+    <span id="toast-message">Notification</span>
+   </div>
+  </div>
+
+  <script>
+    // Configuration
+    const defaultConfig = {
+      main_title: 'SDG 11: Sustainable Cities and Communities',
+      instruction_text: 'Click on a target placard to add community problems your students identify',
+      background_color: '#fffbeb',
+      header_color: '#f97316',
+      text_color: '#374151',
+      accent_color: '#f59e0b',
+      card_color: '#ffffff'
+    };
+
+    let config = { ...defaultConfig };
+    let problemsData = {};
+    let saveTimeout = null;
+
+    const targetNames = {
+      '11.1': { name: 'Housing', icon: '🏠', color: 'rose' },
+      '11.2': { name: 'Transport', icon: '🚌', color: 'blue' },
+      '11.4': { name: 'Cultural/Natural Heritage', icon: '🏛️', color: 'emerald' },
+      '11.6': { name: 'Environmental Impact', icon: '🌍', color: 'purple' },
+      '11.7': { name: 'Green Spaces', icon: '🌳', color: 'green' }
+    };
+
+    // Data Management
+    function saveProblem(target, text) {
+      problemsData[target] = text;
+      updateSharePreview();
+      
+      // Debounce URL update
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(() => {
+        encodeDataToURL();
+      }, 500);
+    }
+
+    function loadProblemsFromURL() {
+      const hash = window.location.hash.slice(1);
+      if (!hash) return;
+      
+      try {
+        const decoded = decodeURIComponent(escape(atob(hash)));
+        const data = JSON.parse(decoded);
+        
+        if (data.problems) {
+          problemsData = data.problems;
+          Object.keys(problemsData).forEach(target => {
+            const textarea = document.querySelector(`#problems-${target} textarea`);
+            if (textarea) {
+              textarea.value = problemsData[target] || '';
+            }
+          });
+        }
+        
+        if (data.config) {
+          config = { ...config, ...data.config };
+          applyConfig();
+        }
+        
+        showToast('Previous session restored from link!');
+      } catch (e) {
+        console.log('No valid data in URL');
+      }
+    }
+
+    function encodeDataToURL() {
+      const data = {
+        problems: problemsData,
+        timestamp: new Date().toISOString(),
+        config: {
+          main_title: config.main_title
+        }
+      };
+      
+      const jsonString = JSON.stringify(data);
+      const encoded = btoa(unescape(encodeURIComponent(jsonString)));
+      const newHash = `#${encoded}`;
+      
+      // Update URL without reloading
+      if (history.replaceState) {
+        history.replaceState(null, null, newHash);
+      }
+      
+      return `${window.location.origin}${window.location.pathname}${newHash}`;
+    }
+
+    function getShareURL() {
+      return encodeDataToURL();
+    }
+
+    // Share Modal Functions
+    function openShareModal() {
+      const url = getShareURL();
+      document.getElementById('share-link').value = url;
+      document.getElementById('current-date').textContent = new Date().toLocaleDateString();
+      document.getElementById('share-modal').classList.remove('hidden');
+      updateSharePreview();
+      generateQRCode(url);
+    }
+
+    function closeShareModal() {
+      document.getElementById('share-modal').classList.add('hidden');
+    }
+
+    function updateSharePreview() {
+      const preview = document.getElementById('share-preview');
+      let html = '';
+      
+      Object.keys(targetNames).forEach(target => {
+        const text = problemsData[target];
+        if (text && text.trim()) {
+          const info = targetNames[target];
+          html += `<div class="mb-2"><strong>${info.icon} ${info.name}:</strong> ${text.substring(0, 100)}${text.length > 100 ? '...' : ''}</div>`;
+        }
+      });
+      
+      if (html === '') {
+        html = '<em class="text-gray-400">No problems identified yet. Fill in the cards to generate a shareable summary!</em>';
+      }
+      
+      preview.innerHTML = html;
+    }
+
+    function generateQRCode(url) {
+      const container = document.getElementById('qr-container');
+      container.innerHTML = '';
+      
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(container, {
+          text: url,
+          width: 180,
+          height: 180,
+          colorDark: "#000000",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      } else {
+        container.innerHTML = '<div class="flex items-center justify-center h-full text-gray-400 text-xs">QR Library Loading...</div>';
+      }
+    }
+
+    function copyLink() {
+      const input = document.getElementById('share-link');
+      input.select();
+      input.setSelectionRange(0, 99999);
+      
+      navigator.clipboard.writeText(input.value).then(() => {
+        const feedback = document.getElementById('copy-feedback');
+        feedback.style.opacity = '1';
+        setTimeout(() => {
+          feedback.style.opacity = '0';
+        }, 2000);
+        showToast('Link copied to clipboard!');
+      }).catch(() => {
+        document.execCommand('copy');
+        showToast('Link copied!');
+      });
+    }
+
+    // Native Share API (Mobile)
+    function nativeShare() {
+      const url = getShareURL();
+      const text = generateShareText();
+      
+      if (navigator.share) {
+        navigator.share({
+          title: 'SDG 11 Community Analysis',
+          text: 'Check out my SDG 11 Sustainable Cities analysis: ' + text.substring(0, 100) + '...',
+          url: url
+        }).then(() => {
+          showToast('Shared successfully!');
+        }).catch((error) => {
+          console.log('Share canceled');
+        });
+      } else {
+        showToast('Native sharing not supported on this device');
+        copyLink();
+      }
+    }
+
+    // Export Functions
+    function generateShareText() {
+      let text = "SDG 11: Sustainable Cities and Communities Analysis\n";
+      text += "=" .repeat(50) + "\n";
+      text += `Date: ${new Date().toLocaleDateString()}\n\n`;
+      
+      Object.keys(targetNames).forEach(target => {
+        const problem = problemsData[target];
+        if (problem && problem.trim()) {
+          const info = targetNames[target];
+          text += `${info.icon} ${info.name} (Target ${target}):\n`;
+          text += `${problem}\n\n`;
+        }
+      });
+      
+      text += "\nView interactive version: " + getShareURL();
+      return text;
+    }
+
+    function exportAsText() {
+      const text = generateShareText();
+      const blob = new Blob([text], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SDG11-Analysis-${new Date().toISOString().split('T')[0]}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded as text file!');
+    }
+
+    function printResults() {
+      const printWindow = window.open('', '_blank');
+      const content = generateShareText().replace(/\n/g, '<br>');
+      
+      printWindow.document.write(`
+        <html>
+          <head>
+            <title>SDG 11 Analysis</title>
+            <style>
+              body { font-family: Arial, sans-serif; padding: 40px; max-width: 800px; margin: 0 auto; }
+              h1 { color: #f97316; }
+              .header { border-bottom: 3px solid #f97316; padding-bottom: 20px; margin-bottom: 30px; }
+              .section { margin-bottom: 20px; padding: 15px; background: #fffbeb; border-radius: 8px; }
+              .target-name { font-weight: bold; color: #c2410c; font-size: 1.1em; margin-bottom: 5px; }
+            </style>
+          </head>
+          <body>
+            <div class="header">
+              <h1>🏙️ SDG 11: Sustainable Cities and Communities</h1>
+              <p>Community Problem Analysis</p>
+              <p style="color: #666; font-size: 0.9em;">Generated on ${new Date().toLocaleDateString()}</p>
+            </div>
+            ${Object.keys(targetNames).map(target => {
+              const problem = problemsData[target];
+              if (problem && problem.trim()) {
+                const info = targetNames[target];
+                return `<div class="section"><div class="target-name">${info.icon} Target ${target}: ${info.name}</div><div>${problem.replace(/\n/g, '<br>')}</div></div>`;
+              }
+              return '';
+            }).join('')}
+            <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #ddd; font-size: 0.8em; color: #666; text-align: center;">
+              Interactive version: ${getShareURL()}
+            </div>
+          </body>
+        </html>
+      `);
+      
+      printWindow.document.close();
+      printWindow.print();
+    }
+
+    // Utility Functions
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    function applyConfig() {
+      document.getElementById('main-title').textContent = config.main_title || defaultConfig.main_title;
+      document.getElementById('instruction-text').textContent = config.instruction_text || defaultConfig.instruction_text;
+    }
+
+    // SDK Handlers
+    const dataHandler = {
+      onDataChanged(data) {
+        // Merge with existing if needed
+        if (Array.isArray(data)) {
+          data.forEach(item => {
+            if (item.target && item.problem) {
+              problemsData[item.target] = item.problem;
+            }
+          });
+        }
+      }
+    };
+
+    async function onConfigChange(cfg) {
+      config = { ...defaultConfig, ...cfg };
+      applyConfig();
+    }
+
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => cfg.background_color || defaultConfig.background_color,
+            set: (value) => {
+              cfg.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => cfg.header_color || defaultConfig.header_color,
+            set: (value) => {
+              cfg.header_color = value;
+              window.elementSdk.setConfig({ header_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ['main_title', cfg.main_title || defaultConfig.main_title],
+        ['instruction_text', cfg.instruction_text || defaultConfig.instruction_text]
+      ]);
+    }
+
+    // Initialization
+    async function init() {
+      // Load from URL first (takes precedence)
+      loadProblemsFromURL();
+      
+      // Initialize SDKs if available
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities,
+          mapToEditPanelValues
+        });
+      }
+
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error('Failed to initialize data SDK');
+        }
+      }
+      
+      // Hide native share button if not supported
+      if (!navigator.share) {
+        document.getElementById('native-share-btn').style.display = 'none';
+      }
+    }
+
+    // Close modal on outside click
+    window.onclick = function(event) {
+      const modal = document.getElementById('share-modal');
+      if (event.target === modal) {
+        closeShareModal();
+      }
+    }
+
+    init();
+  </script>
+ </body>
+</html>
