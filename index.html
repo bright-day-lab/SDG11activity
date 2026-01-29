@@ -687,10 +687,45 @@
       ]);
     }
 
-    // Initialization
+    
+    // Bind textarea inputs -> problemsData + live URL hash (so QR/share includes typed text)
+    let __encodeTimer = null;
+    function scheduleEncodeAndPreview() {
+      if (__encodeTimer) clearTimeout(__encodeTimer);
+      __encodeTimer = setTimeout(() => {
+        // keep share preview + URL hash always up to date
+        try { updateSharePreview(); } catch (e) {}
+        try { encodeDataToURL(); } catch (e) {}
+      }, 250);
+    }
+
+    function bindProblemInputs() {
+      Object.keys(targetNames).forEach(target => {
+        const textarea = document.querySelector(`#problems-${target} textarea`);
+        if (!textarea) return;
+
+        // Ensure problemsData reflects current UI (important after loadProblemsFromURL)
+        problemsData[target] = textarea.value || problemsData[target] || '';
+
+        // Avoid double-binding
+        if (textarea.dataset.bound === "1") return;
+        textarea.dataset.bound = "1";
+
+        textarea.addEventListener('input', () => {
+          problemsData[target] = textarea.value || '';
+          scheduleEncodeAndPreview();
+        });
+      });
+
+      // One initial sync
+      scheduleEncodeAndPreview();
+    }
+
+// Initialization
     async function init() {
       // Load from URL first (takes precedence)
       loadProblemsFromURL();
+      bindProblemInputs();
       
       // Initialize SDKs if available
       if (window.elementSdk) {
