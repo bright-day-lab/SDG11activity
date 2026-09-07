@@ -1,764 +1,392 @@
 <!doctype html>
-<html lang="en" class="h-full">
- <head>
+<html lang="en"><head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260907-05-0068bad","C":{"Abril Fatface":"YACgEZbkUVE,0","Alfa Slab One":"YACgEYS9sJU,0","Anton":"YACgEcYqQ-A,0","Archivo":"YAHO2-t-jNE,0","Arial":"YAGyDvJ_4Ts,0","Bebas Neue":"YACgESME5ew,0","Bricolage Grotesque":"YAFyMcdwzpc,0","Canva Sans":"YAFLd8sKbwc,2","Caveat":"YALBs2ploWQ,0","Comic Sans MS":"YAHO2VMiyZo,0","Cormorant Garamond":"YAFdJhX-538,0","Courier New":"YAGzXiGs0_8,0","DM Sans":"YAD1aU3sLnI,0","DM Serif Display":"YAD1aYG82rc,0","Forum":"YACgEcnnqB4,0","Fraunces":"YAEul-FRQw4,0","Georgia":"YAGzXkO0pEM,0","Helvetica Neue":"YAFcf6CtJfI,0","Impact":"YAFcfnjI7Vk,0","Inter":"YAFdJvSyp_k,3","Iowan Old Style":"YAGNIFa8j9o,0","Jacques Francois":"YAHO2a5g66Q,0","JetBrains Mono":"YAFdJksXcAk,0","Libre Baskerville":"YACgEUFdPdA,0","Manrope":"YAHO2b2feC4,0","Merriweather":"YACgEXvHxxs,0","Montserrat":"YADLjI9qxTA,0","Nunito":"YACgEX8C5Gg,0","Oleo Script":"YACgEQQ14jI,0","Phantom Sans":"YAHO2E8Pb88,0","Playfair Display":"YACgEYmuCJE,0","Poppins":"YAFdJjbTu24,1","Press Start 2P":"YAFyGr-8pmQ,0","Quicksand":"YADWjpfPmdk,0","Raleway":"YACgEVg3xZg,0","Segoe UI":"YAHNdRD1Klw,0","Source Sans 3":"YAG4lO1Mj10,0","Spectral":"YAHO2rVUHIM,0","Times New Roman":"YAGzXW3gftg,0","Times":"YAGzXW3gftg,0","Ubuntu":"YACgERDU--Q,0","Work Sans":"YAGXhLOKv44,0","Yellowtail":"YACgEYG4kG4,0","ui-monospace":"YADlN8CFZ8Q,0","ui-sans-serif":"YACkoN-xg4g,0"}}');</script><script src="/_sdk/9e99ecf74af2a081.telemetry_sdk.js" integrity="sha512-tZ7fmfTx2KpCLjXQnEuL9azQ4A5+7+xumsx6r/WYVD0zCP/8LP8hDeCypMQesmP+WyAew4g7l5Ah23Bjd6yoVg=="></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SDG 11 Interactive Activity</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/_sdk/element_sdk.js"></script>
-  <script src="/_sdk/data_sdk.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Handout 1: SMART Goals</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;display=swap" rel="stylesheet">
   <style>
+    :root {
+      --ink: #18323a;
+      --muted: #50666c;
+      --paper: #fffdf8;
+      --canvas: #edf4f1;
+      --teal: #176b68;
+      --teal-dark: #0d4e4c;
+      --teal-soft: #d8ece6;
+      --gold: #d99426;
+      --line: #bed3cd;
+      --reading-size: 1.125rem;
+      --reading-line: 1.82;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      box-sizing: border-box;
+      margin: 0;
+      width: 100%;
+      min-height: 100%;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: "Work Sans", sans-serif;
     }
-    * {
-      font-family: 'Poppins', sans-serif;
+
+    .site-shell {
+      width: 100%;
+      min-height: calc(100 * min(var(--vh, 1vh), 1vh));
+      background:
+        linear-gradient(90deg, rgba(23,107,104,.045) 1px, transparent 1px),
+        linear-gradient(rgba(23,107,104,.045) 1px, transparent 1px),
+        var(--canvas);
+      background-size: 28px 28px;
     }
-    .placard {
-      transform: rotate(-2deg);
-      transition: all 0.3s ease;
+
+    .reading-wrap {
+      width: min(100% - 2rem, 900px);
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 1rem 0 3rem;
     }
-    .placard:nth-child(even) {
-      transform: rotate(2deg);
+
+    .handout-header {
+      border-left: 7px solid var(--gold);
+      padding: 1.35rem 1.5rem;
+      background: var(--paper);
+      box-shadow: 0 8px 28px rgba(24,50,58,.09);
     }
-    .placard:hover {
-      transform: rotate(0deg) scale(1.05);
+
+    .course-line {
+      color: var(--teal);
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
     }
-    .target-card {
-      transition: all 0.3s ease;
+
+    h1, h2 { font-family: "Fraunces", serif; }
+    h1 { margin: .35rem 0 .6rem; line-height: 1.08; }
+    h2 { margin: 0; line-height: 1.2; }
+
+    .intro { color: var(--muted); line-height: 1.6; max-width: 62ch; }
+
+    .tool-panel, .reading-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 28px rgba(24,50,58,.07);
     }
-    .target-card:hover {
-      transform: translateY(-4px);
+
+    .tool-panel { margin-top: 1.25rem; padding: 1.2rem; }
+    .section-label {
+      color: var(--teal-dark);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
     }
-    @keyframes slideIn {
-      from { opacity: 0; transform: translateY(-20px); }
-      to { opacity: 1; transform: translateY(0); }
+
+    .page-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: .55rem;
+      margin-top: .75rem;
+      width: 100%;
     }
-    .animate-slide {
-      animation: slideIn 0.4s ease-out;
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      min-height: 46px;
+      border-radius: .35rem;
     }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
+
+    .page-button {
+      border: 2px solid #9fbab2;
+      background: #f7fbf9;
+      color: var(--teal-dark);
+      padding: .65rem .45rem;
+      font-weight: 700;
+      transition: background .15s ease, border-color .15s ease, transform .15s ease;
     }
-    .animate-pulse-slow {
-      animation: pulse 2s infinite;
+
+    .page-button:hover { background: var(--teal-soft); }
+    .page-button[aria-current="page"] {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal-dark);
+      box-shadow: inset 0 -4px 0 rgba(0,0,0,.22);
     }
-    .share-card {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    .page-button[aria-current="page"]::after {
+      content: " • Active";
+      display: block;
+      font-size: .68rem;
+      font-weight: 600;
+      line-height: 1;
+      margin-top: .18rem;
     }
-    @media print {
-      .no-print { display: none; }
-      .print-only { display: block; }
-      body { background: white; }
+
+    .preferences {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .65rem;
+      align-items: center;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
     }
+
+    .pref-button, .pager-button {
+      border: 1px solid #88aaa1;
+      background: #fff;
+      color: var(--teal-dark);
+      padding: .58rem .8rem;
+      font-size: .9rem;
+      font-weight: 600;
+      min-height: 44px;
+    }
+
+    #text-size-level { margin-left: auto; white-space: nowrap; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+
+    .pref-button:hover, .pager-button:hover:not(:disabled) {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+    }
+
+    button:focus-visible {
+      outline: 4px solid #f2b54d;
+      outline-offset: 3px;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: .46;
+    }
+
+    .reading-card { margin-top: 1.25rem; overflow: hidden; }
+    .reading-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--line);
+      background: #f4f9f6;
+    }
+
+    .progress {
+      flex: none;
+      border: 1px solid #8daea5;
+      border-radius: 999px;
+      color: var(--teal-dark);
+      font-size: .82rem;
+      font-weight: 700;
+      padding: .35rem .7rem;
+      white-space: nowrap;
+    }
+
+    .passage { padding: 1.65rem clamp(1.2rem, 4vw, 3rem) 2rem; }
+    .passage[hidden] { display: none; }
+
+    .passage-copy {
+      color: var(--ink);
+      font-size: clamp(1rem, 2.8vw, var(--reading-size));
+      line-height: var(--reading-line);
+      width: 100%;
+      max-width: 62ch;
+      overflow-wrap: anywhere;
+    }
+
+    .passage-copy p { margin: 0 0 1.5rem; }
+
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.15rem 1.5rem;
+      border-top: 1px solid var(--line);
+      background: #f8fbf9;
+    }
+
+    .pager-button {
+      min-width: 116px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .45rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 620px) {
+      .reading-wrap { width: min(100% - 1rem, 900px); padding-top: 1rem; }
+      .handout-header { padding: 1.15rem; }
+      .page-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+      .page-tabs button:last-child { grid-column: span 2; }
+      .reading-top { align-items: flex-start; flex-direction: column; }
+      .preferences { align-items: stretch; gap: .75rem; }
+      .pref-button { flex: 1 1 140px; min-height: 46px; }
+      .pager { flex-wrap: wrap; }
+      .pager-button { flex: 1 1 140px; min-height: 46px; }
+      .passage { padding: 1.35rem 1rem 1.5rem; }
+    }
+
   </style>
-  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+  <script src="/_sdk/fbe2ebfd64647c54.data_sdk.js" type="text/javascript" integrity="sha512-vkTX6CfvpHc3WbjK+tFJCaDuw4ERA4aEV/e5/7+MMJPMTF4RJYCI6CAwJBT/gtDW+dba4uLSsPUgDjVDHWtgUQ=="></script>
+  <script src="/_sdk/fcb6dc01f91829ac.resizing_sdk.js" type="text/javascript" integrity="sha512-YK8JfnN705qaEaVhiL7pcVB2Rs/BbdX5yxV55Az8zT/1JanyEWTw9HqCF915m9iV1YEaoil8qsjJz03l1Kb0Ug=="></script>
  </head>
- <body class="h-full">
-  <div id="app" class="h-full w-full bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 overflow-auto">
-   <!-- Header Section -->
-   <header class="bg-gradient-to-r from-orange-500 via-amber-500 to-yellow-500 text-white py-6 px-4 shadow-lg">
-    <div class="max-w-6xl mx-auto text-center">
-     <div class="flex items-center justify-center gap-3 mb-2">
-      <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md"><span class="text-2xl">🏙️</span>
-      </div>
-      <h1 id="main-title" class="text-2xl md:text-3xl font-bold">SDG 11: Sustainable Cities and Communities</h1>
+ <body data-template-id="__page-root" style="background: rgb(237, 244, 241);">
+  <div class="site-shell">
+   <main class="reading-wrap" aria-labelledby="handout-title">
+    <header class="handout-header">
+     <div data-template-id="course-name" class="canva-text course-line" style="color: rgb(23, 107, 104); font-weight: 700; font-style: normal; font-size: 14px; letter-spacing: 0.08rem;">Professional Skills and Employability</div>
+     <div data-template-id="academic-year" class="canva-text course-line" style="margin-top: 0.2rem; color: rgb(23, 107, 104); font-weight: 700; font-style: normal; font-size: 14px; letter-spacing: 0.08rem;">2026-2027</div>
+     <h1 data-template-id="handout-title" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 700; font-style: normal; font-size: 36px;">Handout 1: SMART Goals</h1>
+     <p data-template-id="handout-intro" class="canva-text intro" style="color: rgb(80, 102, 108); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.6;">Read the passages and be prepared to present the summary to the group.</p>
+    </header>
+    <section data-template-id="navigation-panel" class="canva-panel tool-panel" aria-labelledby="navigation-label" style="background: rgb(255, 253, 248);">
+     <h2 data-template-id="navigation-label" class="canva-text section-label" style="color: rgb(13, 78, 76); font-weight: 700; font-style: normal; font-size: 13px; letter-spacing: 0.08rem;">Choose a passage</h2>
+     <nav class="page-tabs" aria-label="Handout pages">
+      <button data-template-id="page-1-button" class="canva-button page-button" type="button" data-page="1" aria-current="page" style="background: rgb(23, 107, 104); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 18px;">Page 1</button> <button data-template-id="page-2-button" class="canva-button page-button" type="button" data-page="2" style="background: rgb(247, 251, 249); color: rgb(13, 78, 76); font-weight: 700; font-style: normal; font-size: 18px;">Page 2</button> <button data-template-id="page-3-button" class="canva-button page-button" type="button" data-page="3" style="background: rgb(247, 251, 249); color: rgb(13, 78, 76); font-weight: 700; font-style: normal; font-size: 18px;">Page 3</button> <button data-template-id="page-4-button" class="canva-button page-button" type="button" data-page="4" style="background: rgb(247, 251, 249); color: rgb(13, 78, 76); font-weight: 700; font-style: normal; font-size: 18px;">Page 4</button> <button data-template-id="page-5-button" class="canva-button page-button" type="button" data-page="5" style="background: rgb(247, 251, 249); color: rgb(13, 78, 76); font-weight: 700; font-style: normal; font-size: 18px;">Page 5</button>
+     </nav>
+     <div class="preferences" aria-label="Reading preferences">
+         </section>
+    <section data-template-id="reading-panel" class="canva-panel reading-card" aria-labelledby="current-passage-title" style="background: rgb(255, 253, 248);">
+     <div class="reading-top">
+      <h2 id="current-passage-title" data-template-id="passage-1-title" class="canva-text" tabindex="-1" style="color: rgb(24, 50, 58); font-weight: 700; font-style: normal; font-size: 27px;">Passage 1</h2><span id="progress" class="progress" aria-live="polite">Page 1 of 5</span>
      </div>
-     <p id="instruction-text" class="text-amber-100 text-sm md:text-base mt-2">Click on a target placard to add community problems your students identify</p>
-    </div>
-   </header>
-   
-   <!-- Introduction Section -->
-   <div class="max-w-6xl mx-auto px-4 py-4">
-    <div class="bg-gradient-to-r from-orange-100 to-amber-100 rounded-xl shadow-md p-5 border-2 border-orange-300">
-     <h2 class="font-bold text-orange-800 text-lg mb-3 flex items-center gap-2"><span class="text-2xl">ℹ️</span> What is SDG 11?</h2>
-     <p class="text-gray-700 text-sm mb-3 leading-relaxed"><strong>SDG 11: Sustainable Cities and Communities</strong> aims to make cities inclusive, safe, resilient, and sustainable. With over 55% of the world's population living in urban areas (projected to reach 68% by 2050), this goal addresses critical challenges like affordable housing, public transport, air quality, waste management, and access to green spaces.</p>
-     <div class="bg-white/60 rounded-lg p-4 mb-2">
-      <h3 class="font-semibold text-orange-700 text-sm mb-2">🌍 Global Examples:</h3>
-      <ul class="text-gray-700 text-xs space-y-2">
-       <li class="flex gap-2"><span class="text-orange-500 font-bold">•</span> <span><strong>Singapore:</strong> Transformed into a "City in a Garden" with 47% green cover and vertical gardens on buildings, improving air quality and urban heat management (<em>Singapore Green Plan 2030</em>)</span></li>
-       <li class="flex gap-2"><span class="text-orange-500 font-bold">•</span> <span><strong>Copenhagen, Denmark:</strong> Aims for carbon neutrality by 2025 through cycling infrastructure (62% of residents bike to work), renewable energy, and green building standards (<em>C40 Cities, 2023</em>)</span></li>
-      </ul>
-     </div>
-     <p class="text-gray-600 text-xs italic">SDG 11 is interconnected with climate action (SDG 13), clean energy (SDG 7), reduced inequalities (SDG 10), and responsible consumption (SDG 12).</p>
-    </div>
-   </div>
-   
-   <!-- Instructions Panel -->
-   <div class="max-w-6xl mx-auto px-4 py-4">
-    <div class="bg-white rounded-xl shadow-md p-4 border-l-4 border-orange-500">
-     <div class="flex items-start justify-between gap-4">
-      <div class="flex-1">
-       <h2 class="font-bold text-orange-700 text-lg mb-2">📋 What You Need to Do (20 minutes)</h2>
-       <ol class="text-gray-700 text-sm space-y-2">
-        <li class="flex gap-2"><span class="font-bold text-orange-500">1.</span> Find a partner and work together</li>
-        <li class="flex gap-2"><span class="font-bold text-orange-500">2.</span> Look at the 5 colorful cards below - each one shows a different city challenge</li>
-        <li class="flex gap-2"><span class="font-bold text-orange-500">3.</span> Think about YOUR community: What problems do you see? Write them in the boxes!</li>
-        <li class="flex gap-2"><span class="font-bold text-orange-500">4.</span> Example: In "Housing" you could write "Not enough dorms for students in Tashkent"</li>
-        <li class="flex gap-2"><span class="font-bold text-orange-500">5.</span> When done, click "Share Results" to show everyone your ideas! 📱</li>
-       </ol>
+     <div id="live-status" class="sr-only" aria-live="polite"></div>
+     <article class="passage" data-passage="1">
+      <div class="passage-copy">
+       <p data-template-id="p1-1" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">When setting goals, it is crucial to ensure that they are specific. A specific goal is one that is clearly defined and leaves no room for ambiguity. It provides a clear direction and answers the questions of what, why, and how.</p>
+       <p data-template-id="p1-2" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">For instance, let's consider the difference between a vague goal and a specific goal related to career aspirations. A vague goal such as "I want a successful career" lacks clarity and fails to provide a clear sense of direction. It leaves the individual uncertain about the specific steps needed to achieve success. On the other hand, a specific goal like "I want to become a software engineer specializing in artificial intelligence" is much more focused and provides a clear direction for the individual.</p>
+       <p data-template-id="p1-3" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">A specific goal outlines the desired outcome in precise terms. It includes details such as the desired industry, profession, or specialization that the individual aims to pursue. By clearly defining the goal, individuals gain a sense of purpose and motivation, as they know exactly what they are working towards.</p>
+       <p data-template-id="p1-4" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">Moreover, a specific goal helps individuals identify the necessary action steps to achieve it. It allows them to break down the goal into smaller, manageable tasks. In the case of the specific goal mentioned earlier, the individual can identify the relevant educational qualifications, programming languages to learn, and projects to undertake to become a software engineer specializing in artificial intelligence.</p>
+       <p data-template-id="p1-5" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">Setting a specific goal also enables individuals to track their progress effectively. They can measure their achievements against the specific criteria set for the goal. This helps in monitoring their advancement and making any necessary adjustments or modifications to their strategies along the way.</p>
+       <p data-template-id="p1-6" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">In summary, setting specific goals is essential for providing a clear direction, eliminating ambiguity, and facilitating effective planning. It allows individuals to define their objectives precisely, identify the necessary action steps, and track their progress towards achieving the desired outcome.</p>
       </div>
-      <div class="text-center flex flex-col gap-2">
-       <button onclick="openShareModal()" class="bg-gradient-to-r from-orange-500 to-amber-500 text-white px-6 py-3 rounded-xl shadow-lg hover:from-orange-600 hover:to-amber-600 transition font-medium text-sm flex items-center gap-2 animate-pulse-slow">
-        <span class="text-xl">🔗</span> <span>Share Results</span>
-       </button>
-       <button onclick="exportAsText()" class="bg-white border-2 border-orange-500 text-orange-600 px-4 py-2 rounded-xl hover:bg-orange-50 transition font-medium text-xs flex items-center gap-2">
-        <span>📄</span> <span>Export Text</span>
-       </button>
-       <p class="text-xs text-gray-500 mt-1">Share with QR, link,<br>or social media</p>
+     </article>
+     <article class="passage" data-passage="2" hidden="">
+      <h2 data-template-id="passage-2-title" class="canva-text sr-only" style="color: rgb(24, 50, 58); font-weight: 700; font-style: normal; font-size: 27px;">Passage 2</h2>
+      <div class="passage-copy">
+       <p data-template-id="p2-1" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">Goals should also be measurable to facilitate progress tracking and maintain motivation. A measurable goal is one that has identifiable markers or criteria that indicate whether it has been achieved or not. By adding quantifiable criteria to a goal, individuals can objectively measure their progress and stay motivated.</p>
+       <p data-template-id="p2-2" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">For instance, let's compare a general goal with a measurable goal in the context of improving coding skills. A general goal like "I want to improve my coding skills" lacks measurable criteria, making it challenging to gauge progress. On the other hand, a measurable goal such as "I want to complete three online coding courses and solve ten programming challenges every month" provides clear and quantifiable targets.</p>
+       <p data-template-id="p2-3" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">By setting measurable goals, individuals can break down their aspirations into specific actions or achievements. They can set targets based on numbers, percentages, or specific milestones that can be easily tracked. This allows for regular progress evaluation and provides a sense of accomplishment as each target is met.</p>
+       <p data-template-id="p2-4" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">Measurable goals also enhance motivation and focus. Having quantifiable targets gives individuals a clear sense of direction and purpose. It creates a tangible sense of progress and achievement, which can be highly motivating. When individuals witness their progress and see that they are reaching their set targets, it reinforces their confidence and drives them to work even harder.</p>
+       <p data-template-id="p2-5" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">Furthermore, measurable goals enable individuals to assess the effectiveness of their strategies and make any necessary adjustments. By tracking their progress, individuals can identify areas of improvement and modify their approach accordingly. They can measure the impact of specific actions and determine if they are on track to achieve their desired outcomes.</p>
+       <p data-template-id="p2-6" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">In summary, setting measurable goals is crucial for progress tracking and maintaining motivation. By incorporating quantifiable criteria into goals, individuals can objectively assess their progress, stay focused, and make informed adjustments. Measurable goals provide a sense of achievement, enhance motivation, and increase the likelihood of success.</p>
       </div>
-     </div>
-    </div>
-   </div>
-   
-   <!-- SDG Targets Grid -->
-   <div class="max-w-6xl mx-auto px-4 pb-8">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="targets-container">
-     <!-- Target 11.1 Housing -->
-     <div class="target-card bg-gradient-to-br from-rose-400 to-pink-500 rounded-2xl shadow-xl overflow-hidden" data-target="11.1">
-      <div class="p-4 text-white">
-       <div class="flex items-center gap-2 mb-2"><span class="text-3xl">🏠</span> <span class="bg-white/20 px-3 py-1 rounded-full text-sm font-bold">11.1</span>
-       </div>
-       <h3 class="font-bold text-lg">Housing</h3>
-       <p class="text-rose-100 text-xs mt-1">Ensure access to safe, affordable housing and basic services, and upgrade slums.</p>
+     </article>
+     <article class="passage" data-passage="3" hidden="">
+      <h2 data-template-id="passage-3-title" class="canva-text sr-only" style="color: rgb(24, 50, 58); font-weight: 700; font-style: normal; font-size: 27px;">Passage 3</h2>
+      <div class="passage-copy">
+       <p data-template-id="p3-1" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">When setting goals, it is important to ensure they are achievable. An achievable goal is one that is realistic and attainable. It strikes a balance between being challenging enough to inspire growth and progress, while also being within reach so as not to become discouraging.</p>
+       <p data-template-id="p3-2" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">To set achievable goals, it is essential to assess one's abilities, resources, and constraints. Consider factors such as current skills, knowledge, and experience, as well as the availability of time, support, and necessary resources. This evaluation helps in determining what is realistically feasible and avoids setting goals that are beyond one's reach.</p>
+       <p data-template-id="p3-3" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">For instance, let's compare an unrealistic goal with an achievable goal related to career aspirations. An unrealistic goal such as "I want to become a CEO of a Fortune 500 company within a year" may be highly ambitious but lacks feasibility. It disregards the years of experience, skills, and networking required to attain such a position. On the other hand, an achievable goal like "I want to gain five years of experience in management roles and work towards a leadership position in a reputable organization" acknowledges the need for practical steps and a gradual progression towards the desired outcome.</p>
+       <p data-template-id="p3-4" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">By setting achievable goals, individuals can maintain a sense of motivation and momentum. Attaining smaller milestones along the way boosts confidence and provides a sense of accomplishment, which in turn encourages further progress. It also allows individuals to focus their efforts on realistic targets and allocate resources effectively.</p>
+       <p data-template-id="p3-5" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">Moreover, setting achievable goals promotes a growth mindset. It encourages individuals to stretch their capabilities and push beyond their comfort zones, while still providing a reasonable and attainable framework for success. This balance fosters continuous learning and development.</p>
+       <p data-template-id="p3-6" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">In summary, setting achievable goals is crucial for maintaining motivation, focusing efforts, and promoting growth. By assessing one's abilities and resources, individuals can set realistic targets that inspire progress without becoming overwhelming. Achievable goals ensure a sense of accomplishment and contribute to long-term success. When setting goals, it is important to ensure they are achievable. An achievable goal is one that is realistic and attainable, striking a balance between challenging and overwhelming. Assessing one's abilities, resources, and constraints is crucial in setting goals that can be realistically accomplished.</p>
       </div>
-      <div class="bg-white/90 p-3" id="problems-11.1">
-       <textarea placeholder="Write problems you see in your community about housing here..." class="w-full border-2 border-rose-300 rounded-lg p-3 text-gray-700 text-sm focus:border-rose-500 focus:outline-none resize-none min-h-28" oninput="saveProblem('11.1', this.value)"></textarea>
+     </article>
+     <article class="passage" data-passage="4" hidden="">
+      <h2 data-template-id="passage-4-title" class="canva-text sr-only" style="color: rgb(24, 50, 58); font-weight: 700; font-style: normal; font-size: 27px;">Passage 4</h2>
+      <div class="passage-copy">
+       <p data-template-id="p4-1" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">When setting goals, it is crucial to ensure their relevance to one's aspirations, values, and long-term objectives. A relevant goal is one that aligns with an individual's personal and professional interests, contributing to overall growth and fulfillment. It ensures that efforts are focused on meaningful endeavors that resonate with one's values and passions.</p>
+       <p data-template-id="p4-2" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">By setting relevant goals, individuals can cultivate a sense of purpose and motivation. When goals are in line with their aspirations, individuals are more likely to feel inspired and driven to work towards them. The relevance of a goal adds meaning to the pursuit, making it more rewarding and satisfying.</p>
+       <p data-template-id="p4-3" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">For instance, let's compare a goal that lacks relevance with a relevant goal in the context of career aspirations. A goal that doesn't align with personal interests, such as "I want to pursue a career in finance because it pays well," may not provide the individual with a sense of fulfillment or satisfaction in the long run. On the other hand, a relevant goal like "I want to pursue a career in environmental sustainability to contribute towards creating a greener future" aligns with personal values and interests, making it a more meaningful pursuit.</p>
+       <p data-template-id="p4-4" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">Setting relevant goals also ensures that individuals are investing their time, energy, and resources in endeavors that are meaningful to them. It allows them to allocate their efforts towards activities that resonate with their passions and contribute to their overall growth and development. This alignment increases the likelihood of success and personal satisfaction.</p>
+       <p data-template-id="p4-5" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">Moreover, relevant goals can lead to a greater sense of fulfillment and happiness. When individuals engage in activities that are personally meaningful, they experience a deeper sense of purpose and satisfaction. This can have positive effects on overall well-being and motivation to continue progressing towards their goals.</p>
+       <p data-template-id="p4-6" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">In summary, setting relevant goals is essential for aligning aspirations, values, and long-term objectives. By pursuing goals that resonate with personal and professional interests, individuals can experience a sense of purpose and motivation. Relevant goals contribute to overall growth, fulfillment, and personal satisfaction.</p>
       </div>
-     </div>
-     
-     <!-- Target 11.2 Transport -->
-     <div class="target-card bg-gradient-to-br from-blue-400 to-indigo-500 rounded-2xl shadow-xl overflow-hidden" data-target="11.2">
-      <div class="p-4 text-white">
-       <div class="flex items-center gap-2 mb-2"><span class="text-3xl">🚌</span> <span class="bg-white/20 px-3 py-1 rounded-full text-sm font-bold">11.2</span>
-       </div>
-       <h3 class="font-bold text-lg">Transport</h3>
-       <p class="text-blue-100 text-xs mt-1">Provide safe, affordable, accessible, and sustainable transport systems for all.</p>
+     </article>
+     <article class="passage" data-passage="5" hidden="">
+      <h2 data-template-id="passage-5-title" class="canva-text sr-only" style="color: rgb(24, 50, 58); font-weight: 700; font-style: normal; font-size: 27px;">Passage 5</h2>
+      <div class="passage-copy">
+       <p data-template-id="p5-1" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">When setting goals, it is important to establish a specific timeframe or deadline, making them time-bound. A time-bound goal provides a sense of urgency and creates a clear target to work towards. Setting a deadline helps in prioritizing tasks, managing time effectively, and maintaining focus throughout the goal attainment process.</p>
+       <p data-template-id="p5-2" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">By assigning a specific timeframe to a goal, individuals can better structure their actions and allocate resources accordingly. It provides a sense of direction and helps in planning the necessary steps to achieve the desired outcome. Furthermore, a deadline adds a sense of accountability and encourages individuals to take action promptly.</p>
+       <p data-template-id="p5-3" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">For instance, let's compare an open-ended goal with a time-bound goal in the context of starting a business. An open-ended goal like "I want to start my own business" lacks a sense of urgency and may lead to procrastination or indefinite delays. On the other hand, a time-bound goal like "I want to launch my e-commerce business within the next six months" sets a clear timeframe and establishes a sense of urgency, motivating individuals to take concrete steps towards achieving the goal within the specified timeline.</p>
+       <p data-template-id="p5-4" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">Setting a deadline also facilitates effective time management. With a specific timeframe in place, individuals can prioritize tasks, allocate resources, and establish milestones to track progress. It helps in breaking down the goal into smaller, manageable tasks and ensures that progress is made consistently.</p>
+       <p data-template-id="p5-5" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">Moreover, a time-bound goal allows for reflection and evaluation of progress. By having a deadline, individuals can assess their advancement and make any necessary adjustments along the way. It enables them to monitor their performance, identify potential roadblocks, and implement strategies to stay on track or make course corrections as needed.</p>
+       <p data-template-id="p5-6" class="canva-text" style="color: rgb(24, 50, 58); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.82;">In summary, setting time-bound goals is crucial for effective goal management. A specific timeframe creates a sense of urgency, prioritizes tasks, and facilitates efficient time allocation. It provides a clear target to work towards and helps individuals stay focused on their objectives. Additionally, a deadline allows for progress evaluation and ensures accountability throughout the goal attainment process. By setting time-bound goals, individuals increase their chances of success and maximize their productivity.</p>
       </div>
-      <div class="bg-white/90 p-3" id="problems-11.2">
-       <textarea placeholder="Write problems you see in your community about transport here..." class="w-full border-2 border-blue-300 rounded-lg p-3 text-gray-700 text-sm focus:border-blue-500 focus:outline-none resize-none min-h-28" oninput="saveProblem('11.2', this.value)"></textarea>
-      </div>
-     </div>
-     
-     <!-- Target 11.4 Cultural/Natural Heritage -->
-     <div class="target-card bg-gradient-to-br from-emerald-400 to-teal-500 rounded-2xl shadow-xl overflow-hidden" data-target="11.4">
-      <div class="p-4 text-white">
-       <div class="flex items-center gap-2 mb-2"><span class="text-3xl">🏛️</span> <span class="bg-white/20 px-3 py-1 rounded-full text-sm font-bold">11.4</span>
-       </div>
-       <h3 class="font-bold text-lg">Cultural/Natural Heritage</h3>
-       <p class="text-emerald-100 text-xs mt-1">Strengthen efforts to protect the world's cultural and natural heritage.</p>
-      </div>
-      <div class="bg-white/90 p-3" id="problems-11.4">
-       <textarea placeholder="Write problems you see in your community about heritage here..." class="w-full border-2 border-emerald-300 rounded-lg p-3 text-gray-700 text-sm focus:border-emerald-500 focus:outline-none resize-none min-h-28" oninput="saveProblem('11.4', this.value)"></textarea>
-      </div>
-     </div>
-     
-     <!-- Target 11.6 Environmental Impact -->
-     <div class="target-card bg-gradient-to-br from-purple-400 to-violet-500 rounded-2xl shadow-xl overflow-hidden" data-target="11.6">
-      <div class="p-4 text-white">
-       <div class="flex items-center gap-2 mb-2"><span class="text-3xl">🌍</span> <span class="bg-white/20 px-3 py-1 rounded-full text-sm font-bold">11.6</span>
-       </div>
-       <h3 class="font-bold text-lg">Environmental Impact</h3>
-       <p class="text-purple-100 text-xs mt-1">Reduce per capita environmental impact, including air quality and waste management.</p>
-      </div>
-      <div class="bg-white/90 p-3" id="problems-11.6">
-       <textarea placeholder="Write problems you see in your community about environment here..." class="w-full border-2 border-purple-300 rounded-lg p-3 text-gray-700 text-sm focus:border-purple-500 focus:outline-none resize-none min-h-28" oninput="saveProblem('11.6', this.value)"></textarea>
-      </div>
-     </div>
-     
-     <!-- Target 11.7 Green Spaces -->
-     <div class="target-card bg-gradient-to-br from-green-400 to-lime-500 rounded-2xl shadow-xl overflow-hidden" data-target="11.7">
-      <div class="p-4 text-white">
-       <div class="flex items-center gap-2 mb-2"><span class="text-3xl">🌳</span> <span class="bg-white/20 px-3 py-1 rounded-full text-sm font-bold">11.7</span>
-       </div>
-       <h3 class="font-bold text-lg">Green Spaces</h3>
-       <p class="text-green-100 text-xs mt-1">Provide universal access to safe, inclusive, and accessible green and public spaces.</p>
-      </div>
-      <div class="bg-white/90 p-3" id="problems-11.7">
-       <textarea placeholder="Write problems you see in your community about green spaces here..." class="w-full border-2 border-green-300 rounded-lg p-3 text-gray-700 text-sm focus:border-green-500 focus:outline-none resize-none min-h-28" oninput="saveProblem('11.7', this.value)"></textarea>
-      </div>
-     </div>
-    </div>
-   </div>
-   
-   <!-- Smart Share Modal -->
-   <div id="share-modal" class="fixed inset-0 bg-black/60 flex items-center justify-center p-4 hidden z-50 backdrop-blur-sm">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full animate-slide max-h-[90vh] overflow-auto">
-     <div class="p-6">
-      <div class="flex items-center justify-between mb-4">
-       <div>
-        <h3 class="font-bold text-xl text-gray-800">Share Your SDG 11 Analysis</h3>
-        <p class="text-sm text-gray-600">Share your community problem identification with others</p>
-       </div>
-       <button onclick="closeShareModal()" class="text-gray-400 hover:text-gray-600 text-2xl w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition">×</button>
-      </div>
-      
-      <!-- Share Preview Card -->
-      <div class="bg-gradient-to-br from-orange-50 to-amber-50 rounded-xl p-4 mb-4 border-2 border-orange-200">
-       <div class="flex items-center gap-3 mb-3">
-        <div class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center text-white text-xl">🏙️</div>
-        <div>
-         <h4 class="font-bold text-gray-800">SDG 11 Activity Results</h4>
-         <p class="text-xs text-gray-600" id="share-date">Generated on <span id="current-date"></span></p>
-        </div>
-       </div>
-       <div class="bg-white rounded-lg p-3 text-sm text-gray-700 max-h-32 overflow-y-auto" id="share-preview">
-        <!-- Preview content will be inserted here -->
-       </div>
-      </div>
-      
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-       <!-- QR Code Section -->
-       <div class="bg-gray-50 rounded-xl p-4 border-2 border-gray-200 flex flex-col items-center">
-        <h4 class="font-semibold text-gray-700 text-sm mb-2">Scan to View</h4>
-        <div class="bg-white p-2 rounded-lg shadow-inner mb-2" id="qr-container" style="min-height: 200px; width: 200px;">
-         <!-- QR Code will be generated here -->
-        </div>
-        <p class="text-xs text-gray-500 text-center">Scan this code to see these results</p>
-       </div>
-       
-       <!-- Share Options -->
-       <div class="flex flex-col gap-3">
-        <div class="bg-blue-50 rounded-xl p-4 border-2 border-blue-200">
-         <label class="block text-sm font-medium text-gray-700 mb-2">Shareable Link:</label>
-         <div class="flex gap-2">
-          <input type="text" id="share-link" readonly class="flex-1 border-2 border-gray-200 rounded-lg px-3 py-2 text-xs bg-gray-50 text-gray-600 font-mono" value="">
-          <button onclick="copyLink()" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition font-medium text-sm whitespace-nowrap">
-           Copy
-          </button>
-         </div>
-         <p id="copy-feedback" class="text-xs text-green-600 opacity-0 transition-opacity mt-1">✓ Copied to clipboard!</p>
-        </div>
-        
-        <!-- Native Share Button (Mobile) -->
-        <button onclick="nativeShare()" id="native-share-btn" class="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-4 py-3 rounded-xl hover:from-green-600 hover:to-emerald-600 transition font-medium flex items-center justify-center gap-2 shadow-md">
-         <span class="text-xl">📱</span>
-         <span>Share via Device</span>
-        </button>
-        
-        <!-- Export Options -->
-        <div class="grid grid-cols-2 gap-2">
-         <button onclick="exportAsText()" class="bg-white border-2 border-gray-300 text-gray-700 px-3 py-2 rounded-lg hover:bg-gray-50 transition font-medium text-sm flex items-center justify-center gap-1">
-          <span>📄</span> Text
-         </button>
-         <button onclick="printResults()" class="bg-white border-2 border-gray-300 text-gray-700 px-3 py-2 rounded-lg hover:bg-gray-50 transition font-medium text-sm flex items-center justify-center gap-1">
-          <span>🖨️</span> Print
-         </button>
-        </div>
-       </div>
-      </div>
-      
-      <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 mb-4">
-       <p class="text-xs text-amber-800 flex items-start gap-2">
-        <span class="text-lg">💡</span>
-        <span><strong>Tip:</strong> The link contains all your data! Anyone who opens it will see exactly what you wrote. No account needed.</span>
-       </p>
-      </div>
-      
-      <button onclick="closeShareModal()" class="w-full py-3 bg-gradient-to-r from-orange-500 to-amber-500 text-white rounded-xl hover:from-orange-600 hover:to-amber-600 font-medium transition">
-       Done
-      </button>
-     </div>
-    </div>
-   </div>
-   
-   <!-- Toast Notification -->
-   <div id="toast" class="fixed bottom-4 right-4 bg-gray-800 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50">
-    <span id="toast-message">Notification</span>
-   </div>
+     </article>
+     <footer class="pager" aria-label="Passage navigation controls">
+      <button data-template-id="previous-button" id="previous-button" class="canva-button pager-button" type="button" disabled="" style="background: rgb(255, 255, 255); color: rgb(13, 78, 76); font-weight: 700; font-style: normal; font-size: 18px;">← Previous</button> <button data-template-id="next-button" id="next-button" class="canva-button pager-button" type="button" style="background: rgb(255, 255, 255); color: rgb(13, 78, 76); font-weight: 700; font-style: normal; font-size: 18px;">Next →</button>
+     </footer>
+    </section>
+   </main>
   </div>
-
+  <script src="/_sdk/92570d8e491862b9.editing_sdk.js" integrity="sha512-FgTgBgZOGUl1XBrojWdmYvV2Ka+jYLWeeIrMhp1Q1xMV3FJfF+VJFjO6hw+EDGnXYa+zMZXNIP5UYLxGsdfP6g=="></script>
   <script>
-    // Configuration
-    const defaultConfig = {
-      main_title: 'SDG 11: Sustainable Cities and Communities',
-      instruction_text: 'Click on a target placard to add community problems your students identify',
-      background_color: '#fffbeb',
-      header_color: '#f97316',
-      text_color: '#374151',
-      accent_color: '#f59e0b',
-      card_color: '#ffffff'
-    };
+    (() => {
+      let activePage = 1;
+      let fontStep = 1;
+      const sizes = ["1rem", "1.125rem", "1.25rem", "1.5rem"];
+      const passages = [...document.querySelectorAll(".passage")];
+      const pageButtons = [...document.querySelectorAll(".page-button")];
+      const title = document.getElementById("current-passage-title");
+      const progress = document.getElementById("progress");
+      const liveStatus = document.getElementById("live-status");
+      const previous = document.getElementById("previous-button");
 
-    let config = { ...defaultConfig };
-    let problemsData = {};
-    let saveTimeout = null;
-
-    const targetNames = {
-      '11.1': { name: 'Housing', icon: '🏠', color: 'rose' },
-      '11.2': { name: 'Transport', icon: '🚌', color: 'blue' },
-      '11.4': { name: 'Cultural/Natural Heritage', icon: '🏛️', color: 'emerald' },
-      '11.6': { name: 'Environmental Impact', icon: '🌍', color: 'purple' },
-      '11.7': { name: 'Green Spaces', icon: '🌳', color: 'green' }
-    };
-
-    // Data Management
-    function saveProblem(target, text) {
-      problemsData[target] = text;
-      updateSharePreview();
-      
-      // Debounce URL update
-      clearTimeout(saveTimeout);
-      saveTimeout = setTimeout(() => {
-        encodeDataToURL();
-      }, 500);
-    }
-
-    function loadProblemsFromURL() {
-      const hash = window.location.hash.slice(1);
-      if (!hash) return;
-      
-      try {
-        const decoded = decodeURIComponent(escape(atob(hash)));
-        const data = JSON.parse(decoded);
-        
-        if (data.problems) {
-          problemsData = data.problems;
-          Object.keys(problemsData).forEach(target => {
-            const textarea = document.querySelector(`#problems-${target} textarea`);
-            if (textarea) {
-              textarea.value = problemsData[target] || '';
-            }
-          });
-        }
-        
-        if (data.config) {
-          config = { ...config, ...data.config };
-          applyConfig();
-        }
-        
-        showToast('Previous session restored from link!');
-      } catch (e) {
-        console.log('No valid data in URL');
-      }
-    }
-
-    function encodeDataToURL() {
-      const data = {
-        problems: problemsData,
-        timestamp: new Date().toISOString(),
-        config: {
-          main_title: config.main_title
-        }
-      };
-      
-      const jsonString = JSON.stringify(data);
-      const encoded = btoa(unescape(encodeURIComponent(jsonString)));
-      const newHash = `#${encoded}`;
-      
-      // Update URL without reloading
-      if (history.replaceState) {
-        history.replaceState(null, null, newHash);
-      }
-      
-      return `${window.location.origin}${window.location.pathname}${newHash}`;
-    }
-
-    
-    // === Idea Sets (Save + Share) ===
-    const IDEA_SETS_KEY = "sdg11_idea_sets_v1";
-
-    function loadIdeaSets() {
-      try { return JSON.parse(localStorage.getItem(IDEA_SETS_KEY)) || []; }
-      catch (e) { return []; }
-    }
-
-    function saveIdeaSets(list) {
-      localStorage.setItem(IDEA_SETS_KEY, JSON.stringify(list));
-    }
-
-    function snapshotCurrent() {
-      return {
-        problems: { ...problemsData },
-        config: { main_title: config.main_title }
-      };
-    }
-
-    function createIdeaSet(name) {
-      const sets = loadIdeaSets();
-      const item = {
-        id: (crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()),
-        name: (name || "Untitled").trim().slice(0, 60) || "Untitled",
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-        ...snapshotCurrent()
-      };
-      sets.unshift(item);
-      saveIdeaSets(sets);
-      showToast("Saved ✅");
-      return item.id;
-    }
-
-    function loadIdeaSet(id) {
-      const sets = loadIdeaSets();
-      const item = sets.find(s => s.id === id);
-      if (!item) return false;
-
-      problemsData = item.problems || {};
-      Object.keys(targetNames).forEach(target => {
-        const textarea = document.querySelector(`#problems-${target} textarea`);
-        if (textarea) textarea.value = problemsData[target] || '';
-      });
-
-      if (item.config && item.config.main_title) {
-        config.main_title = item.config.main_title;
-        applyConfig();
+      function announce(message) {
+        liveStatus.textContent = "";
+        requestAnimationFrame(() => { liveStatus.textContent = message; });
       }
 
-      updateSharePreview();
-      encodeDataToURL(); // keep URL synced so "Share" works immediately
-      showToast(`Loaded: ${item.name}`);
-      return true;
-    }
-
-    function deleteIdeaSet(id) {
-      const sets = loadIdeaSets().filter(s => s.id !== id);
-      saveIdeaSets(sets);
-      showToast("Deleted 🗑️");
-    }
-
-    // UI helpers (simple prompts to keep it lightweight)
-    function promptSaveSet() {
-      const name = prompt("Name this idea set (e.g., Group A / Week 3):");
-      if (name === null) return;
-      createIdeaSet(name);
-    }
-
-    function promptLoadSet() {
-      const sets = loadIdeaSets();
-      if (!sets.length) { showToast("No saved sets yet"); return; }
-
-      const list = sets.map((s, i) => `${i + 1}) ${s.name}`).join("\n");
-      const pick = prompt("Type a number to load:\n\n" + list);
-      if (!pick) return;
-
-      const idx = Number(pick) - 1;
-      if (Number.isNaN(idx) || idx < 0 || idx >= sets.length) { showToast("Invalid choice"); return; }
-      loadIdeaSet(sets[idx].id);
-    }
-
-    function promptDeleteSet() {
-      const sets = loadIdeaSets();
-      if (!sets.length) { showToast("No saved sets yet"); return; }
-
-      const list = sets.map((s, i) => `${i + 1}) ${s.name}`).join("\n");
-      const pick = prompt("Type a number to DELETE:\n\n" + list);
-      if (!pick) return;
-
-      const idx = Number(pick) - 1;
-      if (Number.isNaN(idx) || idx < 0 || idx >= sets.length) { showToast("Invalid choice"); return; }
-      deleteIdeaSet(sets[idx].id);
-    }
-
-
-    function getShareURL() {
-      return encodeDataToURL();
-    }
-
-    // Share Modal Functions
-    function openShareModal() {
-      const url = getShareURL();
-      document.getElementById('share-link').value = url;
-      document.getElementById('current-date').textContent = new Date().toLocaleDateString();
-      document.getElementById('share-modal').classList.remove('hidden');
-      updateSharePreview();
-      generateQRCode(url);
-    }
-
-    function closeShareModal() {
-      document.getElementById('share-modal').classList.add('hidden');
-    }
-
-    function updateSharePreview() {
-      const preview = document.getElementById('share-preview');
-      let html = '';
-      
-      Object.keys(targetNames).forEach(target => {
-        const text = problemsData[target];
-        if (text && text.trim()) {
-          const info = targetNames[target];
-          html += `<div class="mb-2"><strong>${info.icon} ${info.name}:</strong> ${text.substring(0, 100)}${text.length > 100 ? '...' : ''}</div>`;
-        }
-      });
-      
-      if (html === '') {
-        html = '<em class="text-gray-400">No problems identified yet. Fill in the cards to generate a shareable summary!</em>';
+      function renderTextSize(message) {
+        document.documentElement.style.setProperty("--reading-size", sizes[fontStep]);
+        document.getElementById("increase-text-button").disabled = fontStep === sizes.length - 1;
+        if (message) announce(message);
       }
-      
-      preview.innerHTML = html;
-    }
+      const next = document.getElementById("next-button");
 
-    function generateQRCode(url) {
-      const container = document.getElementById('qr-container');
-      container.innerHTML = '';
-      
-      if (typeof QRCode !== 'undefined') {
-        new QRCode(container, {
-          text: url,
-          width: 180,
-          height: 180,
-          colorDark: "#000000",
-          colorLight: "#ffffff",
-          correctLevel: QRCode.CorrectLevel.H
+      function selectPage(page, moveFocus) {
+        activePage = Math.max(1, Math.min(5, page));
+        passages.forEach(item => { item.hidden = Number(item.dataset.passage) !== activePage; });
+        pageButtons.forEach(button => {
+          const isActive = Number(button.dataset.page) === activePage;
+          button.setAttribute("aria-current", isActive ? "page" : "false");
         });
-      } else {
-        container.innerHTML = '<div class="flex items-center justify-center h-full text-gray-400 text-xs">QR Library Loading...</div>';
+        const activeTitle = document.querySelector(`[data-template-id="passage-${activePage}-title"]`);
+        title.textContent = activeTitle ? activeTitle.textContent : `Passage ${activePage}`;
+        progress.textContent = `Page ${activePage} of 5`;
+        announce(`Page ${activePage} selected. Passage ${activePage} is now displayed.`);
+        previous.disabled = activePage === 1;
+        next.disabled = activePage === 5;
+        if (moveFocus) title.focus({ preventScroll: true });
       }
-    }
 
-    function copyLink() {
-      const input = document.getElementById('share-link');
-      input.select();
-      input.setSelectionRange(0, 99999);
-      
-      navigator.clipboard.writeText(input.value).then(() => {
-        const feedback = document.getElementById('copy-feedback');
-        feedback.style.opacity = '1';
-        setTimeout(() => {
-          feedback.style.opacity = '0';
-        }, 2000);
-        showToast('Link copied to clipboard!');
-      }).catch(() => {
-        document.execCommand('copy');
-        showToast('Link copied!');
-      });
-    }
+      pageButtons.forEach(button => button.addEventListener("click", () => selectPage(Number(button.dataset.page), true)));
+      previous.addEventListener("click", () => selectPage(activePage - 1, true));
+      next.addEventListener("click", () => selectPage(activePage + 1, true));
 
-    // Native Share API (Mobile)
-    function nativeShare() {
-      const url = getShareURL();
-      const text = generateShareText();
-      
-      if (navigator.share) {
-        navigator.share({
-          title: 'SDG 11 Community Analysis',
-          text: 'Check out my SDG 11 Sustainable Cities analysis: ' + text.substring(0, 100) + '...',
-          url: url
-        }).then(() => {
-          showToast('Shared successfully!');
-        }).catch((error) => {
-          console.log('Share canceled');
-        });
-      } else {
-        showToast('Native sharing not supported on this device');
-        copyLink();
-      }
-    }
-
-    // Export Functions
-    function generateShareText() {
-      let text = "SDG 11: Sustainable Cities and Communities Analysis\n";
-      text += "=" .repeat(50) + "\n";
-      text += `Date: ${new Date().toLocaleDateString()}\n\n`;
-      
-      Object.keys(targetNames).forEach(target => {
-        const problem = problemsData[target];
-        if (problem && problem.trim()) {
-          const info = targetNames[target];
-          text += `${info.icon} ${info.name} (Target ${target}):\n`;
-          text += `${problem}\n\n`;
-        }
-      });
-      
-      text += "\nView interactive version: " + getShareURL();
-      return text;
-    }
-
-    function exportAsText() {
-      const text = generateShareText();
-      const blob = new Blob([text], { type: 'text/plain' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `SDG11-Analysis-${new Date().toISOString().split('T')[0]}.txt`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Downloaded as text file!');
-    }
-
-    function printResults() {
-      const printWindow = window.open('', '_blank');
-      const content = generateShareText().replace(/\n/g, '<br>');
-      
-      printWindow.document.write(`
-        <html>
-          <head>
-            <title>SDG 11 Analysis</title>
-            <style>
-              body { font-family: Arial, sans-serif; padding: 40px; max-width: 800px; margin: 0 auto; }
-              h1 { color: #f97316; }
-              .header { border-bottom: 3px solid #f97316; padding-bottom: 20px; margin-bottom: 30px; }
-              .section { margin-bottom: 20px; padding: 15px; background: #fffbeb; border-radius: 8px; }
-              .target-name { font-weight: bold; color: #c2410c; font-size: 1.1em; margin-bottom: 5px; }
-            </style>
-          </head>
-          <body>
-            <div class="header">
-              <h1>🏙️ SDG 11: Sustainable Cities and Communities</h1>
-              <p>Community Problem Analysis</p>
-              <p style="color: #666; font-size: 0.9em;">Generated on ${new Date().toLocaleDateString()}</p>
-            </div>
-            ${Object.keys(targetNames).map(target => {
-              const problem = problemsData[target];
-              if (problem && problem.trim()) {
-                const info = targetNames[target];
-                return `<div class="section"><div class="target-name">${info.icon} Target ${target}: ${info.name}</div><div>${problem.replace(/\n/g, '<br>')}</div></div>`;
-              }
-              return '';
-            }).join('')}
-            <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #ddd; font-size: 0.8em; color: #666; text-align: center;">
-              Interactive version: ${getShareURL()}
-            </div>
-          </body>
-        </html>
-      `);
-      
-      printWindow.document.close();
-      printWindow.print();
-    }
-
-    // Utility Functions
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-message').textContent = message;
-      toast.classList.remove('translate-y-20', 'opacity-0');
-      setTimeout(() => {
-        toast.classList.add('translate-y-20', 'opacity-0');
-      }, 3000);
-    }
-
-    function applyConfig() {
-      document.getElementById('main-title').textContent = config.main_title || defaultConfig.main_title;
-      document.getElementById('instruction-text').textContent = config.instruction_text || defaultConfig.instruction_text;
-    }
-
-    // SDK Handlers
-    const dataHandler = {
-      onDataChanged(data) {
-        // Merge with existing if needed
-        if (Array.isArray(data)) {
-          data.forEach(item => {
-            if (item.target && item.problem) {
-              problemsData[item.target] = item.problem;
-            }
-          });
-        }
-      }
-    };
-
-    async function onConfigChange(cfg) {
-      config = { ...defaultConfig, ...cfg };
-      applyConfig();
-    }
-
-    function mapToCapabilities(cfg) {
-      return {
-        recolorables: [
-          {
-            get: () => cfg.background_color || defaultConfig.background_color,
-            set: (value) => {
-              cfg.background_color = value;
-              window.elementSdk.setConfig({ background_color: value });
-            }
-          },
-          {
-            get: () => cfg.header_color || defaultConfig.header_color,
-            set: (value) => {
-              cfg.header_color = value;
-              window.elementSdk.setConfig({ header_color: value });
-            }
-          }
-        ],
-        borderables: [],
-        fontEditable: undefined,
-        fontSizeable: undefined
-      };
-    }
-
-    function mapToEditPanelValues(cfg) {
-      return new Map([
-        ['main_title', cfg.main_title || defaultConfig.main_title],
-        ['instruction_text', cfg.instruction_text || defaultConfig.instruction_text]
-      ]);
-    }
-
-    
-    // Bind textarea inputs -> problemsData + live URL hash (so QR/share includes typed text)
-    let __encodeTimer = null;
-    function scheduleEncodeAndPreview() {
-      if (__encodeTimer) clearTimeout(__encodeTimer);
-      __encodeTimer = setTimeout(() => {
-        // keep share preview + URL hash always up to date
-        try { updateSharePreview(); } catch (e) {}
-        try { encodeDataToURL(); } catch (e) {}
-      }, 250);
-    }
-
-    function bindProblemInputs() {
-      Object.keys(targetNames).forEach(target => {
-        const textarea = document.querySelector(`#problems-${target} textarea`);
-        if (!textarea) return;
-
-        // Ensure problemsData reflects current UI (important after loadProblemsFromURL)
-        problemsData[target] = textarea.value || problemsData[target] || '';
-
-        // Avoid double-binding
-        if (textarea.dataset.bound === "1") return;
-        textarea.dataset.bound = "1";
-
-        textarea.addEventListener('input', () => {
-          problemsData[target] = textarea.value || '';
-          scheduleEncodeAndPreview();
-        });
+      document.getElementById("increase-text-button").addEventListener("click", () => {
+        if (fontStep < sizes.length - 1) { fontStep += 1; renderTextSize("Text size increased"); }
       });
 
-      // One initial sync
-      scheduleEncodeAndPreview();
-    }
+      window.addEventListener("keydown", event => {
+        if ((event.altKey || event.ctrlKey || event.metaKey) || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+        if (event.key === "ArrowLeft" && activePage > 1) selectPage(activePage - 1, true);
+        if (event.key === "ArrowRight" && activePage < 5) selectPage(activePage + 1, true);
+      });
 
-// Initialization
-    async function init() {
-      // Load from URL first (takes precedence)
-      loadProblemsFromURL();
-      bindProblemInputs();
-      
-      // Initialize SDKs if available
-      if (window.elementSdk) {
-        window.elementSdk.init({
-          defaultConfig,
-          onConfigChange,
-          mapToCapabilities,
-          mapToEditPanelValues
-        });
-      }
-
-      if (window.dataSdk) {
-        const result = await window.dataSdk.init(dataHandler);
-        if (!result.isOk) {
-          console.error('Failed to initialize data SDK');
-        }
-      }
-      
-      // Hide native share button if not supported
-      if (!navigator.share) {
-        document.getElementById('native-share-btn').style.display = 'none';
-      }
-    }
-
-    // Close modal on outside click
-    window.onclick = function(event) {
-      const modal = document.getElementById('share-modal');
-      if (event.target === modal) {
-        closeShareModal();
-      }
-    }
-
-    init();
+      renderTextSize();
+      setTimeout(() => selectPage(1, false), 50);
+    })();
   </script>
- </body>
-</html>
+ 
+</body></html>
